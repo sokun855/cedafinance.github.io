@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="google-site-verification" content="nO5quejFVQE3tAafgpAyXfM_a2cU89_hh0qGSbkUw4c" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application Form</title>
+	<link rel="icon" href="logo.png">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Khmer+OS+Moul+Light&display=swap" rel="stylesheet">
+    <!-- Tone.js for sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('Backgrown.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            */
+        }
+
+        /* Keyframes for a rotating logo */
+        @keyframes logo-spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-logo-spin {
+            animation: logo-spin 10s linear infinite;
+        }
+
+        /* Keyframes for waving flags */
+        @keyframes waving-flag {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .flag {
+            animation: waving-flag 1s infinite alternate;
+        }
+        
+        .font-khmer-moul-light {
+            font-family: 'Khmer OS Moul Light', cursive;
+        }
+        
+        .font-times-new-roman {
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* Custom scrollbar for better appearance */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e5e7eb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #9ca3af;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #6b7280;
+        }
+
+        /* Image Carousel Styling */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .carousel-images img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .file-upload-box {
+            position: relative;
+            cursor: pointer;
+            border: 2px dashed #d1d5db;
+            border-radius: 0.5rem;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+            overflow: hidden;
+            padding: 1rem;
+        }
+        .file-upload-box:hover {
+            background-color: #f9fafb;
+            border-color: #3b82f6;
+        }
+        .file-upload-box-active {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .file-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            z-index: 1;
+        }
+        .dropzone-content {
+            position: relative;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .hidden-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center">
+    <!-- Main container for the whole app -->
+    <div class="max-w-4xl w-full p-4 md:p-8">
+
+        <!-- Header with logo, title, and language selector -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-6 p-2 bg-yellow-400 bg-opacity-70 rounded-xl shadow-lg sticky top-0 z-10">
+            <!-- Left side: Logo and Title -->
+            <div class="flex items-center justify-between w-full md:w-auto md:space-x-4 mb-2 md:mb-0">
+                <div class="flex items-center space-x-4">
+                    <img src="logo.png" alt="Company Logo" class="animate-logo-spin rounded-full w-7 h-7">
+                    <!-- Title shown only on mobile -->
+                    <h1 class="text-2xl font-bold text-blue-600 md:hidden" data-lang-key="headerTitle">កម្មវិធីស្នើសុំប្រាក់កម្ចី</h1>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <div class="flex items-center space-x-1 p-1 bg-gray-200 rounded-lg cursor-pointer transition-transform duration-300 transform hover:scale-105" onclick="changeLanguage('km')">
+                        <img src="https://flagcdn.com/w20/kh.png" alt="Khmer Flag" class="w-6 h-4 rounded-md shadow-md flag">
+                        <span class="text-gray-700 font-medium text-sm">ខ្មែរ</span>
+                    </div>
+                    <div class="flex items-center space-x-1 p-1 bg-gray-200 rounded-lg cursor-pointer transition-transform duration-300 transform hover:scale-105" onclick="changeLanguage('en')">
+                        <img src="https://flagcdn.com/w20/gb.png" alt="English Flag" class="w-6 h-4 rounded-md shadow-md flag">
+                        <span class="text-gray-700 font-medium text-sm">EN</span>
+                    </div>
+                    <button id="mobile-menu-button" class="text-blue-600 hover:text-blue-800 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center: Desktop Navigation Links -->
+            <div class="hidden md:flex flex-grow justify-center">
+                <nav class="space-x-8">
+                    <a href="#" class="nav-link text-blue-600 text-base font-semibold" data-lang-key="nav_home">ទំព័រដើម</a>
+                    <a href="#" class="nav-link text-blue-600 text-base font-semibold" data-lang-key="nav_services">អំពីសេវាកម្ម</a>
+                    <a href="#" class="nav-link text-blue-600 text-base font-semibold" data-lang-key="nav_careers">ឱកាសការងារ</a>
+                    <a href="#" class="nav-link text-blue-600 text-base font-semibold" data-lang-key="nav_payment">ការបង់ប្រាក់</a>
+                    <a href="#" class="nav-link text-blue-600 text-base font-semibold" data-lang-key="nav_contact">ទំនាក់ទំនង</a>
+                </nav>
+            </div>
+
+            <!-- Right side: Language selectors (hidden on mobile) -->
+            <div class="hidden md:flex items-center space-x-1 mt-2 md:mt-0">
+                <div class="flex items-center space-x-1 p-1 bg-gray-200 rounded-lg cursor-pointer transition-transform duration-300 transform hover:scale-105" onclick="changeLanguage('km')">
+                    <img src="https://flagcdn.com/w20/kh.png" alt="Khmer Flag" class="w-6 h-4 rounded-md shadow-md flag">
+                    <span class="text-gray-700 font-medium text-sm">ខ្មែរ</span>
+                </div>
+                <div class="flex items-center space-x-1 p-1 bg-gray-200 rounded-lg cursor-pointer transition-transform duration-300 transform hover:scale-105" onclick="changeLanguage('en')">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="English Flag" class="w-6 h-4 rounded-md shadow-md flag">
+                    <span class="text-gray-700 font-medium text-sm">EN</span>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu (initially hidden) -->
+            <div id="mobile-menu" class="hidden md:hidden w-full mt-4 bg-yellow-300 rounded-lg">
+                <a href="#" class="nav-link block px-4 py-2 text-blue-600 text-base hover:bg-blue-600 hover:text-white rounded-lg transition-colors" data-lang-key="nav_home">ទំព័រដើម</a>
+                <a href="#" class="nav-link block px-4 py-2 text-blue-600 text-base hover:bg-blue-600 hover:text-white rounded-lg transition-colors" data-lang-key="nav_services">អំពីសេវាកម្ម</a>
+                <a href="#" class="nav-link block px-4 py-2 text-blue-600 text-base hover:bg-blue-600 hover:text-white rounded-lg transition-colors" data-lang-key="nav_careers">ឱកាសការងារ</a>
+                <a href="#" class="nav-link block px-4 py-2 text-blue-600 text-base hover:bg-blue-600 hover:text-white rounded-lg transition-colors" data-lang-key="nav_payment">ការបង់ប្រាក់</a>
+                <a href="#" class="nav-link block px-4 py-2 text-blue-600 text-base hover:bg-blue-600 hover:text-white rounded-lg transition-colors" data-lang-key="nav_contact">ទំនាក់ទំនង</a>
+            </div>
+        </header>
+
+        <!-- Sliding Image Carousel -->
+        <div class="carousel-container mb-6 shadow-lg h-48 md:h-64">
+            <div class="carousel-images" id="carousel-images">
+                <img src="https://placehold.co/1000x400/2563eb/ffffff?text=Secure+Your+Future" alt="Slide 1" class="w-full h-full">
+                <img src="https://placehold.co/1000x400/9333ea/ffffff?text=Easy+Online+Application" alt="Slide 2" class="w-full h-full">
+                <img src="https://placehold.co/1000x400/db2777/ffffff?text=Fast+Approval" alt="Slide 3" class="w-full h-full">
+            </div>
+        </div>
+
+        <!-- Marquee with scrolling text -->
+        <div class="mb-6 p-3 bg-blue-100 text-blue-800 rounded-xl shadow-inner overflow-hidden">
+            <marquee class="text-sm font-semibold" data-lang-key="marqueeText">Welcome to our financial service. We provide fast and reliable loan solutions for all your needs. Apply now!</marquee>
+        </div>
+
+        <!-- Main Form Container -->
+        <main class="bg-white p-6 md:p-10 rounded-xl shadow-2xl transition-all duration-500">
+            <h2 id="formTitle" class="text-2xl font-bold mb-6 text-center text-gray-800" data-lang-key="formTitle">Personal Information</h2>
+            
+            <!-- Progress Bar -->
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex-1 text-center">
+                    <div id="step-1" class="w-12 h-12 flex items-center justify-center mx-auto mb-2 text-white bg-blue-500 rounded-full font-bold transition-colors duration-300">1</div>
+                    <span class="text-sm font-medium text-blue-500" data-lang-key="step1">Personal Details</span>
+                </div>
+                <div class="flex-1 h-1 bg-gray-300 rounded-full"></div>
+                <div class="flex-1 text-center">
+                    <div id="step-2" class="w-12 h-12 flex items-center justify-center mx-auto mb-2 text-gray-500 bg-gray-200 rounded-full font-bold transition-colors duration-300">2</div>
+                    <span class="text-sm font-medium text-gray-500" data-lang-key="step2">Loan Details</span>
+                </div>
+                <div class="flex-1 h-1 bg-gray-300 rounded-full"></div>
+                <div class="flex-1 text-center">
+                    <div id="step-3" class="w-12 h-12 flex items-center justify-center mx-auto mb-2 text-gray-500 bg-gray-200 rounded-full font-bold transition-colors duration-300">3</div>
+                    <span class="text-sm font-medium text-gray-500" data-lang-key="step3">File Uploads</span>
+                </div>
+            </div>
+
+            <!-- The Form -->
+            <form id="loanForm" class="relative">
+
+                <!-- Part 1: Personal Details -->
+                <div id="part1" class="form-part">
+                    <div class="grid md:grid-cols-2 gap-6">
+                         <!-- Full Name (Khmer) first -->
+                        <div class="space-y-2">
+                            <label for="khmerName" class="text-gray-700 font-medium" data-lang-key="khmerNameLabel">Full Name (Khmer)</label>
+                            <input type="text" id="khmerName" name="khmerName" placeholder="បញ្ចូលឈ្មោះពេញរបស់អ្នក" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <!-- Full Name (English) second -->
+                        <div class="space-y-2">
+                            <label for="fullName" class="text-gray-700 font-medium" data-lang-key="fullNameLabel">Full Name (English)</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="dob" class="text-gray-700 font-medium" data-lang-key="dobLabel">Date of Birth</label>
+                            <input type="text" id="dob" name="dob" placeholder="16/12/1995" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="phone" class="text-gray-700 font-medium" data-lang-key="phoneLabel">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="e.g., 012345678" pattern="[0-9]{8,10}" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <p class="text-red-500 text-sm hidden" id="phoneError" data-lang-key="phoneError">Please enter a valid phone number (8-10 digits).</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="occupation" class="text-gray-700 font-medium" data-lang-key="occupationLabel">Occupation</label>
+                            <input type="text" id="occupation" name="occupation" placeholder="Your current job" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="address" class="text-gray-700 font-medium" data-lang-key="addressLabel">Current Address</label>
+                            <input type="text" id="address" name="address" placeholder="e.g., Phnom Penh" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2: Loan Details -->
+                <div id="part2" class="form-part hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="loanAmount" class="text-gray-700 font-medium" data-lang-key="loanAmountLabel">Loan Amount ($)</label>
+                            <input type="number" id="loanAmount" name="loanAmount" placeholder="e.g., 1000" min="100" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="loanTerm" class="text-gray-700 font-medium" data-lang-key="loanTermLabel">Loan Term</label>
+                            <select id="loanTerm" name="loanTerm" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required disabled>
+                                <option value="" data-lang-key="loanTermPlaceholder">Select a loan term</option>
+                            </select>
+                            <p id="loanTermInfo" class="text-xs text-gray-500 mt-1"></p>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="currency" class="text-gray-700 font-medium" data-lang-key="currencyLabel">Currency</label>
+                            <select id="currency" name="currency" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                <option value="USD" data-lang-key="currencyUSD">USD ($)</option>
+                                <option value="KHR" data-lang-key="currencyKHR">KHR (៛)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="loanPurpose" class="text-gray-700 font-medium" data-lang-key="loanPurposeLabel">Loan Purpose</label>
+                            <textarea id="loanPurpose" name="loanPurpose" placeholder="Describe the purpose of your loan" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Loan Calculation Results -->
+                    <div id="loan-results" class="mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200 hidden">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4" data-lang-key="calculationResultsTitle">Loan Calculation</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                            <div class="p-4 bg-white rounded-lg shadow-sm border border-blue-100">
+                                <p class="text-sm text-gray-500" data-lang-key="serviceFeeLabel">Service Fee</p>
+                                <p id="service-fee" class="text-lg font-bold text-blue-600">--</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg shadow-sm border border-blue-100">
+                                <p class="text-sm text-gray-500" data-lang-key="netAmountLabel">Net Amount Received</p>
+                                <p id="net-amount" class="text-lg font-bold text-blue-600">--</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg shadow-sm border border-blue-100">
+                                <p class="text-sm text-gray-500" data-lang-key="monthlyPaymentLabel">Monthly Payment</p>
+                                <p id="monthly-payment" class="text-lg font-bold text-blue-600">--</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg shadow-sm border border-blue-100">
+                                <p class="text-sm text-gray-500" data-lang-key="totalRepaymentLabel">Total Repayment</p>
+                                <p id="total-repayment" class="text-lg font-bold text-blue-600">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 3: File Uploads -->
+                <div id="part3" class="form-part hidden">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-800" data-lang-key="requiredDocumentsTitle">Required Documents</h3>
+                        <p class="text-gray-600 text-sm" data-lang-key="dragDropInstruction">Drag & drop your files here or click to browse. Max 5MB per file.</p>
+
+                        <!-- File Upload Box 1: Selfie -->
+                        <div id="selfie-dropzone" class="file-upload-box">
+                            <div class="dropzone-content">
+                                <i class="fas fa-user text-gray-400 text-3xl mb-2"></i>
+                                <p class="text-sm text-gray-600" data-lang-key="selfieUpload">Upload Selfie Photo</p>
+                            </div>
+                            <input type="file" id="selfieFile" name="selfieFile" class="hidden" accept="image/*" required>
+                            <img id="selfieFile-img-preview" class="file-preview hidden">
+                        </div>
+                        
+                        <!-- File Upload Box 2: National ID (Front) -->
+                        <div id="nationalIdFront-dropzone" class="file-upload-box">
+                            <div class="dropzone-content">
+                                <i class="fas fa-id-card text-gray-400 text-3xl mb-2"></i>
+                                <p class="text-sm text-gray-600" data-lang-key="nationalIdFrontUpload">Upload National ID (Front)</p>
+                            </div>
+                            <input type="file" id="nationalIdFrontFile" name="nationalIdFrontFile" class="hidden" accept="image/*" required>
+                            <img id="nationalIdFrontFile-img-preview" class="file-preview hidden">
+                        </div>
+
+                        <!-- File Upload Box 3: National ID (Back) -->
+                        <div id="nationalIdBack-dropzone" class="file-upload-box">
+                            <div class="dropzone-content">
+                                <i class="fas fa-id-card text-gray-400 text-3xl mb-2"></i>
+                                <p class="text-sm text-gray-600" data-lang-key="nationalIdBackUpload">Upload National ID (Back)</p>
+                            </div>
+                            <input type="file" id="nationalIdBackFile" name="nationalIdBackFile" class="hidden" accept="image/*" required>
+                            <img id="nationalIdBackFile-img-preview" class="file-preview hidden">
+                        </div>
+
+                        <!-- File Upload Box 4: Bank Statement -->
+                        <div id="bankStatement-dropzone" class="file-upload-box">
+                             <div class="dropzone-content">
+                                <i class="fas fa-file-invoice-dollar text-gray-400 text-3xl mb-2"></i>
+                                <p class="text-sm text-gray-600" data-lang-key="bankStatementUpload">Upload Bank Statement (Last 3 Months)</p>
+                            </div>
+                            <input type="file" id="bankStatementFile" name="bankStatementFile" class="hidden" accept="image/*, .pdf" required>
+                            <img id="bankStatementFile-img-preview" class="file-preview hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between mt-8">
+                    <button type="button" id="backBtn" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg font-medium shadow-md hover:bg-gray-300 transition-colors duration-300 transform hover:scale-105" data-lang-key="backBtn">Back</button>
+                    <button type="button" id="nextBtn" class="px-6 py-3 bg-blue-500 text-white rounded-lg font-medium shadow-md transition-colors duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed" data-lang-key="nextBtn">Next</button>
+                    <button type="submit" id="submitBtn" class="px-6 py-3 bg-green-500 text-white rounded-lg font-medium shadow-md transition-colors duration-300 transform hover:scale-105 hidden disabled:opacity-50 disabled:cursor-not-allowed" data-lang-key="submitBtn">Submit Application</button>
+                </div>
+            </form>
+
+            <!-- Loading Modal -->
+            <div id="loadingModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex justify-center items-center z-50 hidden transition-opacity duration-300">
+                <div class="flex flex-col items-center p-8 bg-white rounded-xl shadow-2xl">
+                    <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+                    <p class="text-gray-800 font-medium" data-lang-key="loadingMessage">Submitting your application...</p>
+                </div>
+            </div>
+
+            <!-- Message Box -->
+            <div id="messageBox" class="fixed top-5 right-5 p-4 rounded-xl shadow-lg transform transition-transform duration-500 scale-0 origin-right-top z-50" role="alert">
+                <div class="flex items-center space-x-2">
+                    <div id="message-icon" class="w-6 h-6"></div>
+                    <div id="message-text" class="text-sm font-medium"></div>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-8 p-4 text-center text-gray-600 text-sm">
+            <p>&copy; 2024 Your Company. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+    
+    <!-- JavaScript for language and UI logic (moved outside of the module) -->
+    <script>
+        const translations = {
+            en: {
+                headerTitle: "Loan Application",
+                marqueeText: "Welcome to our financial service. We provide fast and reliable loan solutions for all your needs. Apply now!",
+                formTitle: "Personal Information",
+                step1: "Personal Details",
+                step2: "Loan Details",
+                step3: "File Uploads",
+                fullNameLabel: "Full Name (English)",
+                khmerNameLabel: "Full Name (Khmer)",
+                dobLabel: "Date of Birth",
+                phoneLabel: "Phone Number",
+                phoneError: "Please enter a valid phone number (8-10 digits).",
+                occupationLabel: "Occupation",
+                addressLabel: "Current Address",
+                loanAmountLabel: "Loan Amount ($)",
+                loanTermLabel: "Loan Term",
+                loanTermPlaceholder: "Select a loan term",
+                currencyLabel: "Currency",
+                currencyUSD: "USD ($)",
+                currencyKHR: "KHR (៛)",
+                loanPurposeLabel: "Loan Purpose",
+                calculationResultsTitle: "Loan Calculation",
+                serviceFeeLabel: "Service Fee",
+                netAmountLabel: "Net Amount Received",
+                monthlyPaymentLabel: "Monthly Payment",
+                totalRepaymentLabel: "Total Repayment",
+                requiredDocumentsTitle: "Required Documents",
+                dragDropInstruction: "Drag & drop your files here or click to browse. Max 5MB per file.",
+                selfieUpload: "Upload Selfie Photo",
+                nationalIdFrontUpload: "Upload National ID (Front)",
+                nationalIdBackUpload: "Upload National ID (Back)",
+                bankStatementUpload: "Upload Bank Statement (Last 3 Months)",
+                backBtn: "Back",
+                nextBtn: "Next",
+                submitBtn: "Submit Application",
+                loadingMessage: "Submitting your application...",
+                successMessage: "Application submitted successfully!",
+                errorMessage: "Submission failed. Please try again.",
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_careers: "Careers",
+                nav_payment: "Payment",
+                nav_contact: "Contact"
+            },
+            km: {
+                headerTitle: "កម្មវិធីស្នើសុំប្រាក់កម្ចី",
+                marqueeText: "ស្វាគមន៍មកកាន់សេវាកម្មហិរញ្ញវត្ថុរបស់យើង។ យើងខ្ញុំផ្តល់ដំណោះស្រាយប្រាក់កម្ចីរហ័ស និងអាចទុកចិត្តបានសម្រាប់គ្រប់តម្រូវការរបស់អ្នក។",
+                formTitle: "ព័ត៌មានផ្ទាល់ខ្លួន",
+                step1: "ព័ត៌មានលម្អិតផ្ទាល់ខ្លួន",
+                step2: "ព័ត៌មានលម្អិតប្រាក់កម្ចី",
+                step3: "ការបញ្ចូលឯកសារ",
+                fullNameLabel: "ឈ្មោះពេញ (អង់គ្លេស)",
+                khmerNameLabel: "ឈ្មោះពេញ (ខ្មែរ)",
+                dobLabel: "ថ្ងៃខែឆ្នាំកំណើត",
+                phoneLabel: "លេខទូរស័ព្ទ",
+                phoneError: "សូមបញ្ចូលលេខទូរស័ព្ទត្រឹមត្រូវ (៨-១០ ខ្ទង់)។",
+                occupationLabel: "មុខរបរ",
+                addressLabel: "អាសយដ្ឋានបច្ចុប្បន្ន",
+                loanAmountLabel: "ចំនួនទឹកប្រាក់កម្ចី ($)",
+                loanTermLabel: "រយៈពេលកម្ចី",
+                loanTermPlaceholder: "ជ្រើសរើសរយៈពេលកម្ចី",
+                currencyLabel: "រូបិយប័ណ្ណ",
+                currencyUSD: "ដុល្លារ ($)",
+                currencyKHR: "រៀល (៛)",
+                loanPurposeLabel: "គោលបំណងកម្ចី",
+                calculationResultsTitle: "ការគណនាប្រាក់កម្ចី",
+                serviceFeeLabel: "ថ្លៃសេវា",
+                netAmountLabel: "ទឹកប្រាក់សុទ្ធទទួលបាន",
+                monthlyPaymentLabel: "ការទូទាត់ប្រចាំខែ",
+                totalRepaymentLabel: "ការសងសរុប",
+                requiredDocumentsTitle: "ឯកសារដែលត្រូវការ",
+                dragDropInstruction: "អូស & ទម្លាក់ឯកសាររបស់អ្នកនៅទីនេះ ឬចុចដើម្បីរកមើល។ អតិបរមា 5MB ក្នុងមួយឯកសារ។",
+                selfieUpload: "បញ្ចូលរូបថតស៊ែលហ្វី",
+                nationalIdFrontUpload: "បញ្ចូលអត្តសញ្ញាណប័ណ្ណ (ផ្នែកខាងមុខ)",
+                nationalIdBackUpload: "បញ្ចូលអត្តសញ្ញាណប័ណ្ណ (ផ្នែកខាងក្រោយ)",
+                bankStatementUpload: "បញ្ចូលរបាយការណ៍ធនាគារ (៣ ខែចុងក្រោយ)",
+                backBtn: "ត្រឡប់ក្រោយ",
+                nextBtn: "បន្ទាប់",
+                submitBtn: "ដាក់ពាក្យស្នើសុំ",
+                loadingMessage: "កំពុងដាក់ពាក្យស្នើសុំរបស់អ្នក...",
+                successMessage: "ការដាក់ពាក្យស្នើសុំបានជោគជ័យ!",
+                errorMessage: "ការដាក់ពាក្យស្នើសុំបរាជ័យ។ សូមព្យាយាមម្តងទៀត។",
+                nav_home: "ទំព័រដើម",
+                nav_services: "អំពីសេវាកម្ម",
+                nav_careers: "ឱកាសការងារ",
+                nav_payment: "ការបង់ប្រាក់",
+                nav_contact: "ទំនាក់ទំនង"
+            }
+        };
+
+        let currentLang = 'km';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update the font family for navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('font-khmer-moul-light', 'font-times-new-roman', 'text-sm', 'text-base');
+                if (lang === 'en') {
+                    link.classList.add('font-times-new-roman', 'text-base');
+                } else { // km
+                    link.classList.add('font-khmer-moul-light', 'text-sm');
+                }
+            });
+
+            // Update placeholder attributes specifically
+            document.getElementById('fullName').placeholder = translations[lang].fullNameLabel;
+            document.getElementById('khmerName').placeholder = translations[lang].khmerNameLabel;
+            document.getElementById('phone').placeholder = translations[lang].phoneLabel.replace('លេខទូរស័ព្ទ', 'e.g., 012345678');
+            document.getElementById('occupation').placeholder = translations[lang].occupationLabel.replace('មុខរបរ', 'Your current job');
+            document.getElementById('address').placeholder = translations[lang].addressLabel.replace('អាសយដ្ឋានបច្ចុប្បន្ន', 'e.g., Phnom Penh');
+            document.getElementById('loanAmount').placeholder = translations[lang].loanAmountLabel.replace('ចំនួនទឹកប្រាក់កម្ចី ($)', 'e.g., 1000');
+            document.getElementById('loanTerm').options[0].textContent = translations[lang].loanTermPlaceholder;
+            document.getElementById('loanPurpose').placeholder = translations[lang].loanPurposeLabel.replace('គោលបំណងកម្ចី', 'Describe the purpose of your loan');
+
+            // Set the form title
+            document.getElementById('formTitle').textContent = translations[lang].formTitle;
+        }
+
+        let currentPart = 1;
+        const formParts = document.querySelectorAll('.form-part');
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const steps = document.querySelectorAll('[id^="step-"]');
+        const loadingModal = document.getElementById('loadingModal');
+        const messageBox = document.getElementById('messageBox');
+        const messageText = document.getElementById('message-text');
+        const messageIcon = document.getElementById('message-icon');
+        const loanAmountInput = document.getElementById('loanAmount');
+        const loanTermSelect = document.getElementById('loanTerm');
+        const loanResultsDiv = document.getElementById('loan-results');
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+        
+        let carouselIndex = 0;
+        const carouselImages = document.getElementById('carousel-images');
+        const totalImages = carouselImages.children.length;
+
+        function showPart(part) {
+            formParts.forEach((p, index) => {
+                p.classList.add('hidden');
+                if (index + 1 === part) {
+                    p.classList.remove('hidden');
+                }
+            });
+
+            steps.forEach((step, index) => {
+                step.classList.remove('bg-blue-500', 'bg-gray-200', 'text-white', 'text-gray-500');
+                if (index + 1 === part) {
+                    step.classList.add('bg-blue-500', 'text-white');
+                    step.nextElementSibling?.classList.add('bg-blue-500');
+                    step.nextElementSibling?.classList.remove('bg-gray-300');
+                } else if (index + 1 < part) {
+                    step.classList.add('bg-blue-500', 'text-white');
+                    step.nextElementSibling?.classList.add('bg-blue-500');
+                    step.nextElementSibling?.classList.remove('bg-gray-300');
+                } else {
+                    step.classList.add('bg-gray-200', 'text-gray-500');
+                    step.nextElementSibling?.classList.add('bg-gray-300');
+                    step.nextElementSibling?.classList.remove('bg-blue-500');
+                }
+            });
+
+            backBtn.classList.toggle('hidden', part === 1);
+            nextBtn.classList.toggle('hidden', part === formParts.length);
+            submitBtn.classList.toggle('hidden', part !== formParts.length);
+        }
+
+        function validatePart(part) {
+            const currentPartFields = document.getElementById(`part${part}`).querySelectorAll('[required]');
+            let isValid = true;
+            currentPartFields.forEach(field => {
+                if (!field.value) {
+                    isValid = false;
+                }
+            });
+
+            // Specific validation for phone number
+            if (part === 1) {
+                const phoneInput = document.getElementById('phone');
+                const phoneError = document.getElementById('phoneError');
+                if (!phoneInput.checkValidity()) {
+                    isValid = false;
+                    phoneError.classList.remove('hidden');
+                } else {
+                    phoneError.classList.add('hidden');
+                }
+            }
+            
+            // File upload validation
+            if (part === 3) {
+                fileInputs.forEach(fileInput => {
+                    if (fileInput.files.length === 0) {
+                        isValid = false;
+                    }
+                });
+            }
+
+            return isValid;
+        }
+        
+        function updateLoanTermOptions(loanAmount, currency) {
+            const termOptions = {
+                'USD': {
+                    'lessThan500': [1],
+                    'greaterThanOrEqual500': [1, 2]
+                },
+                'KHR': {
+                    'lessThan2M': [1],
+                    'greaterThanOrEqual2M': [1, 2]
+                }
+            };
+
+            let options = [];
+            let infoMessage = '';
+            const isKhmer = currentLang === 'km';
+        
+            if (currency === 'USD') {
+                if (loanAmount < 500) {
+                    options = termOptions.USD.lessThan500;
+                    infoMessage = isKhmer ? 'ចំនួនទឹកប្រាក់កម្ចីតិចជាង $500 អាចជ្រើសរើសបានត្រឹមតែ 1 ខែ។' : 'Loan amount less than $500 can only select 1 month.';
+                } else {
+                    options = termOptions.USD.greaterThanOrEqual500;
+                    infoMessage = isKhmer ? 'ចំនួនទឹកប្រាក់កម្ចីចាប់ពី $500 ឡើងទៅ អាចជ្រើសរើសបានពី 1 ខែ ដល់ 2 ខែ។' : 'Loan amount of $500 or more can be selected for 1 to 2 months.';
+                }
+            } else { // KHR
+                if (loanAmount < 2000000) {
+                    options = termOptions.KHR.lessThan2M;
+                    infoMessage = isKhmer ? 'ចំនួនទឹកប្រាក់កម្ចីតិចជាង 2លានរៀល អាចជ្រើសរើសបានត្រឹមតែ 1 ខែ។' : 'Loan amount less than 2,000,000៛ can only select 1 month.';
+                } else {
+                    options = termOptions.KHR.greaterThanOrEqual2M;
+                    infoMessage = isKhmer ? 'ចំនួនទឹកប្រាក់កម្ចីចាប់ពី 2លានរៀល ឡើងទៅ អាចជ្រើសរើសបានពី 1 ខែ ដល់ 2 ខែ។' : 'Loan amount of 2,000,000៛ or more can be selected for 1 to 2 months.';
+                }
+            }
+        
+            loanTermSelect.innerHTML = `<option value="">${translations[currentLang].loanTermPlaceholder}</option>`;
+            options.forEach(term => {
+                const option = document.createElement('option');
+                option.value = term;
+                option.textContent = `${term} ${isKhmer ? 'ខែ' : 'Months'}`;
+                loanTermSelect.appendChild(option);
+            });
+            
+            document.getElementById('loanTermInfo').textContent = infoMessage;
+            loanTermSelect.disabled = options.length === 0;
+            calculateLoan();
+        }
+
+        function calculateLoan() {
+            const amount = parseFloat(loanAmountInput.value);
+            const term = parseInt(loanTermSelect.value);
+            const currency = document.getElementById('currency').value;
+
+            if (isNaN(amount) || isNaN(term) || amount <= 0) {
+                loanResultsDiv.classList.add('hidden');
+                return;
+            }
+
+            const interestRate = 0; // 0% flat rate as per request
+            let serviceFeeRate;
+
+            if (currency === 'USD') {
+                serviceFeeRate = (amount < 500) ? 0.20 : 0.25;
+            } else { // KHR
+                serviceFeeRate = (amount < 2000000) ? 0.20 : 0.25;
+            }
+            
+            const serviceFee = amount * serviceFeeRate;
+            const netAmount = amount - serviceFee;
+            const totalInterest = amount * interestRate * (term / 12);
+            const totalRepayment = amount + totalInterest;
+            const monthlyPayment = totalRepayment / term;
+
+            document.getElementById('service-fee').textContent = formatCurrency(serviceFee, currency);
+            document.getElementById('net-amount').textContent = formatCurrency(netAmount, currency);
+            document.getElementById('monthly-payment').textContent = formatCurrency(monthlyPayment, currency);
+            document.getElementById('total-repayment').textContent = formatCurrency(totalRepayment, currency);
+
+            loanResultsDiv.classList.remove('hidden');
+        }
+
+        function formatCurrency(amount, currency) {
+            if (currency === 'USD') {
+                return `$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            } else { // KHR
+                return `${amount.toLocaleString('km-KH')}៛`;
+            }
+        }
+
+        // --- File Upload Logic ---
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = error => reject(error);
+            });
+        }
+        
+        function handleFileDrop(e, inputId) {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            handleFileChange({ target: { files: files } }, inputId);
+        }
+
+        function handleFileChange(e, inputId) {
+            const file = e.target.files[0];
+            const dropzoneEl = document.getElementById(`${inputId.replace('File', '')}-dropzone`);
+            const previewImgEl = document.getElementById(`${inputId}-img-preview`);
+            const dropzoneContentEl = dropzoneEl.querySelector('.dropzone-content');
+            
+            if (file) {
+                dropzoneEl.classList.add('file-upload-box-active');
+                
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        previewImgEl.src = e.target.result;
+                        previewImgEl.classList.remove('hidden');
+                        dropzoneContentEl.classList.add('hidden-content');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // For non-image files, show a placeholder
+                    previewImgEl.src = 'https://placehold.co/150x150/e5e7eb/6b7280?text=File'; // You can use a specific icon here if you want
+                    previewImgEl.classList.remove('hidden');
+                    dropzoneContentEl.classList.add('hidden-content');
+                }
+            } else {
+                previewImgEl.classList.add('hidden');
+                dropzoneEl.classList.remove('file-upload-box-active');
+                dropzoneContentEl.classList.remove('hidden-content');
+            }
+        }
+        
+        // --- Feedback and Sound Effects ---
+        const successSynth = new Tone.Synth().toDestination();
+        const errorSynth = new Tone.MembraneSynth().toDestination();
+
+        function showMessage(type, message) {
+            let bgColor, iconSvg;
+            if (type === 'success') {
+                bgColor = 'bg-green-500';
+                iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                successSynth.triggerAttackRelease('C4', '8n');
+            } else {
+                bgColor = 'bg-red-500';
+                iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2L8 8m2 2l-2 2m9-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                errorSynth.triggerAttackRelease('C2', '8n');
+            }
+            messageBox.className = `fixed top-5 right-5 p-4 rounded-xl shadow-lg transform transition-transform duration-500 scale-100 origin-right-top z-50 ${bgColor}`;
+            messageText.textContent = message;
+            messageIcon.innerHTML = iconSvg;
+            setTimeout(() => {
+                messageBox.classList.remove('scale-100');
+                messageBox.classList.add('scale-0');
+            }, 5000);
+        }
+        
+        // --- Form Submission Logic ---
+        // TODO: PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT URL HERE
+        // ឧ. https://script.google.com/macros/s/AKfycbx_...
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0Flkr2AthICGjsCUvTgD0Tr_VBBfXpoJHsliHH-AEHCymcmznZC-04Npg8uS8wQPp/exec';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            showPart(currentPart);
+            changeLanguage(currentLang);
+
+            // Carousel timer
+            setInterval(() => {
+                carouselIndex = (carouselIndex + 1) % totalImages;
+                carouselImages.style.transform = `translateX(${-carouselIndex * 100}%)`;
+            }, 5000);
+
+            // --- Event Listeners for Navigation ---
+            nextBtn.addEventListener('click', () => {
+                if (validatePart(currentPart)) {
+                    currentPart++;
+                    showPart(currentPart);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    showMessage('error', translations[currentLang].errorMessage);
+                }
+            });
+
+            backBtn.addEventListener('click', () => {
+                currentPart--;
+                showPart(currentPart);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            loanAmountInput.addEventListener('input', (e) => {
+                const amount = parseFloat(e.target.value);
+                const currency = document.getElementById('currency').value;
+                updateLoanTermOptions(amount, currency);
+                calculateLoan();
+            });
+
+            document.getElementById('currency').addEventListener('change', (e) => {
+                const amount = parseFloat(loanAmountInput.value);
+                const currency = e.target.value;
+                updateLoanTermOptions(amount, currency);
+            });
+
+            loanTermSelect.addEventListener('change', () => {
+                calculateLoan();
+            });
+
+            // --- Event Listeners for File Uploads ---
+            const fileUploads = [
+                { id: 'selfieFile', dropzoneId: 'selfie-dropzone' },
+                { id: 'nationalIdFrontFile', dropzoneId: 'nationalIdFront-dropzone' },
+                { id: 'nationalIdBackFile', dropzoneId: 'nationalIdBack-dropzone' },
+                { id: 'bankStatementFile', dropzoneId: 'bankStatement-dropzone' }
+            ];
+
+            fileUploads.forEach(fileInfo => {
+                const fileInput = document.getElementById(fileInfo.id);
+                const dropzone = document.getElementById(fileInfo.dropzoneId);
+                
+                dropzone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.currentTarget.classList.add('file-upload-box-active');
+                });
+                
+                dropzone.addEventListener('dragleave', (e) => {
+                    e.currentTarget.classList.remove('file-upload-box-active');
+                });
+                
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    fileInput.files = e.dataTransfer.files;
+                    handleFileChange(e, fileInfo.id);
+                });
+                
+                dropzone.addEventListener('click', () => fileInput.click());
+                
+                fileInput.addEventListener('change', (e) => handleFileChange(e, fileInfo.id));
+            });
+
+        
+            // --- Main form submission ---
+            document.getElementById('loanForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                if (SCRIPT_URL === '') {
+                    showMessage('error', translations[currentLang].errorMessage);
+                    return;
+                }
+
+                if (!validatePart(currentPart)) {
+                    showMessage('error', translations[currentLang].errorMessage);
+                    return;
+                }
+
+                loadingModal.classList.remove('hidden');
+
+                const formData = new FormData(e.target);
+                const data = {};
+                formData.forEach((value, key) => data[key] = value);
+                
+                // Convert files to base64
+                const selfieFile = document.getElementById('selfieFile').files[0];
+                const nationalIdFrontFile = document.getElementById('nationalIdFrontFile').files[0];
+                const nationalIdBackFile = document.getElementById('nationalIdBackFile').files[0];
+                const bankStatementFile = document.getElementById('bankStatementFile').files[0];
+
+                if (selfieFile) {
+                    data.selfieBase64 = await fileToBase64(selfieFile);
+                }
+                if (nationalIdFrontFile) {
+                    data.nationalIdFrontBase64 = await fileToBase64(nationalIdFrontFile);
+                }
+                if (nationalIdBackFile) {
+                    data.nationalIdBackBase64 = await fileToBase64(nationalIdBackFile);
+                }
+                if (bankStatementFile) {
+                    data.bankStatementBase64 = await fileToBase64(bankStatementFile);
+                }
+                
+                try {
+                    const response = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        body: JSON.stringify(data),
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8',
+                        },
+                    });
+
+                    if (response.ok) {
+                        showMessage('success', translations[currentLang].successMessage);
+                        e.target.reset();
+                        showPart(1);
+                    } else {
+                        const result = await response.json();
+                        showMessage('error', result.message || translations[currentLang].errorMessage);
+                        console.error('Submission failed:', result.message);
+                    }
+                } catch (error) {
+                    console.error("Submission failed:", error);
+                    showMessage('error', translations[currentLang].errorMessage);
+                } finally {
+                    loadingModal.classList.add('hidden');
+                }
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-button').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+            
+            // Handle navigation link clicks
+            document.querySelectorAll('a[href="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showMessage('info', 'Unfortunately, I cannot navigate to a new page from this single file.');
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
